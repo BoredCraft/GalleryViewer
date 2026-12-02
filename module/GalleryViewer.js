@@ -280,9 +280,9 @@ await fetch(new URL("./gallery_viewer.html", import.meta.url)).then(response => 
             const attributeKeyboardActions = this.getAttribute("keyboardActions");
 
 
-            this.keepThumbnails = attributeKeepThumbnails && Boolean(attributeKeepThumbnails) || config.keepThumbnails;
+            this.keepThumbnails = attributeKeepThumbnails != null && attributeKeepThumbnails.length > 0 ? attributeKeepThumbnails === "true" : config.keepThumbnails;
             this.thumbnailLoadLatency = attributeThumbnailLoadLatency && parseInt(attributeThumbnailLoadLatency) || parseInt(config.thumbnailLoadLatency);
-            this.keyboardActions = attributeKeyboardActions && Boolean(attributeKeyboardActions) || config.keyboardActions;
+            this.keyboardActions = attributeKeyboardActions != null && attributeKeyboardActions.length > 0 ? attributeKeyboardActions === "true" : config.keyboardActions;
             console.table({
                 "keepThumbnails": this.keepThumbnails,
                 "thumbnailLoadLatency": this.thumbnailLoadLatency,
