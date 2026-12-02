@@ -1,0 +1,48 @@
+<svg id="base"
+  xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+
+  <defs>
+    <style>
+      .cls-1 { fill: #fff; }
+      .cls-2 { fill: #5c92a0; }
+      .cls-3 { fill: aqua; opacity: 0.31; }
+    </style>
+
+    <!-- Reusable eye geometry -->
+    <path id="left-eye" class="cls-1" d="M145,442l278,25s7.894,79.106,1,86-59.535,6.678-100,4C264.224,553.045,168.2,502.046,145,442Z"/>
+
+    <path id="right-eye" class="cls-1" d="M862,442.071L583.815,467.109s-7.9,79.228-1,86.132,59.575,6.688,100.067,4.006C742.7,553.286,838.783,502.209,862,442.071Z"/>
+
+    <!-- Clipping masks -->
+    <clipPath id="left-eye-mask">
+      <use href="#left-eye"/>
+    </clipPath>
+
+    <clipPath id="right-eye-mask">
+      <use href="#right-eye"/>
+    </clipPath>
+  </defs>
+
+  <path class="cls-1" d="M0,200H1000L843.137,800H156.863Z"/>
+
+  <path class="cls-2" d="M68.25,248.569h863.5L809.555,776.1H190.445Z"/>
+
+  <!-- Visible eyes -->
+  <use href="#left-eye"/>
+  <use href="#right-eye"/>
+
+  <!-- Iris -->
+  <circle cx="343" cy="447" r="65" fill="#000" clip-path="url(#left-eye-mask)"/>
+
+  <circle cx="663.86" cy="447.094" r="65.046" fill="#000" clip-path="url(#right-eye-mask)"/>
+
+
+  <g>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-653 0" dur="1s" calcMode="linear" repeatCount="indefinite" />
+
+    <rect class="cls-3" x="651" y="-429" width="591" height="876"/>
+    <rect class="cls-3" x="1304" y="-429" width="591" height="876"/>
+    <rect class="cls-3" y="-429" width="591" height="876"/>
+  </g>
+
+</svg>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GalleryViewer</title>
+</head>
+<!-- Import the component first -->
+<script src="module/GalleryViewer.js" type="module"></script>
+<style>
+    body {
+        margin: 0;
+    }
+
+    #container {
+        height: 100vh;
+        width: 100%;
+    }
+
+    #size-controls {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        z-index: 100;
+
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        width: 220px;
+        padding: 15px;
+
+        background: rgba(25, 25, 25, 0.9);
+        color: white;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+        box-sizing: border-box;
+    }
+
+    #size-controls .control {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    #size-controls label {
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+    }
+
+    #size-controls input {
+        width: 100%;
+        cursor: pointer;
+    }
+</style>
+
+<body>
+    <div id="container">
+        <gallery-viewer-element keepThumbnails="true" thumbnailLoadLatency="200" keyboardActions="true"></gallery-viewer-element>
+    </div>
+    <div id="size-controls">
+        <div class="control">
+            <label for="height-slider">
+                Height: <span id="height-value"></span>
+            </label>
+            <input type="range" id="height-slider" min="0" max="100" value="100" step="1">
+        </div>
+
+        <div class="control">
+            <label for="width-slider">
+                Width: <span id="width-value"></span>
+            </label>
+            <input type="range" id="width-slider" min="0" max="100" value="100" step="1">
+        </div>
+    </div>
+</body>
+<script>
+    const container = document.getElementById("container");
+    const heightSlider = document.getElementById("height-slider");
+    const widthSlider = document.getElementById("width-slider");
+    const heightValue = document.getElementById("height-value");
+    const widthValue = document.getElementById("width-value");
+
+    const rect = container.getBoundingClientRect();
+    const heightVH = (rect.height / window.innerHeight) * 100;
+    const parentWidth = container.parentElement.clientWidth;
+    const widthPercent = (rect.width / parentWidth) * 100;
+    heightSlider.value = heightVH;
+    widthSlider.value = widthPercent;
+    heightValue.textContent = `${heightVH.toFixed(1)}vh`;
+    widthValue.textContent = `${widthPercent.toFixed(1)}%`;
+
+    heightSlider.addEventListener("input", () => {
+        const value = heightSlider.value;
+
+        container.style.height = `${value}vh`;
+        heightValue.textContent = `${value}vh`;
+    });
+
+    widthSlider.addEventListener("input", () => {
+        const value = widthSlider.value;
+
+        container.style.width = `${value}%`;
+        widthValue.textContent = `${value}%`;
+    });
+
+    let url = new URL(window.location.href);
+    let searchParamsURL = new URLSearchParams(url.search);
+    function getPageFromURL() {
+        return searchParamsURL.get("page") && Number(searchParamsURL.get("page") - 1) || 0;
+    }
+
+    // USAGE OF THE COMPONENT
+    customElements
+        .whenDefined('gallery-viewer-element').then(() => {
+            const gallery = document.querySelector("gallery-viewer-element");
+            gallery.onChange = (indexImage) => {
+                console.log("index.html indexImage:", indexImage);
+                searchParamsURL.set("page", indexImage + 1);
+                url.search = searchParamsURL.toString();
+                window.history.replaceState({ "indexImage": indexImage + 1 }, "", url);
+            }
+            gallery.setSource(getPageFromURL(), [
+                [
+                    {
+                        imageSrc: "./img/s1/1.jpg",
+                        thumbnailSrc: "./img/s1/1.jpg",
+                        nameImage: "1 1.jpg First source works"
+                    },
+                    {
+                        imageSrc: "./img/s1/2.jpg",
+                        thumbnailSrc: "",
+                        nameImage: "1 2.jpg No thumbnail first source"
+                    },
+                    {
+                        imageSrc: null,
+                        thumbnailSrc: "./img/s1/3.jpg",
+                        nameImage: "1 3.jpg No image first source"
+                    },
+                    {
+                        imageSrc: "./img/s1/4.jpg",
+                        thumbnailSrc: "./img/s1/4.jpg",
+                        nameImage: "1 4.jpg"
+                    },
+                    {
+                        imageSrc: "",
+                        thumbnailSrc: "",
+                        nameImage: "1 5.jpg Image and thumbnail from other source"
+                    },
+                    {
+                        imageSrc: "",
+                        thumbnailSrc: "./img/s1/6.jpg",
+                        nameImage: "1 6.jpg"
+                    },
+                    {
+                        imageSrc: "./img/s1/404.jpg",
+                        thumbnailSrc: "./img/s1/404.jpg",
+                        nameImage: "1 404.jpg"
+                    },
+                ],
+                [
+                    {
+                        imageSrc: "./img/s2/1.jpg",
+                        thumbnailSrc: "./img/s2/1.jpg",
+                        nameImage: "2 1.jpg"
+                    },
+                    {
+                        imageSrc: "./img/s2/2.jpg",
+                        thumbnailSrc: "./img/s2/2.jpg",
+                        nameImage: "2 2.jpg"
+                    },
+                    {
+                        imageSrc: "./img/s2/3.jpg",
+                        thumbnailSrc: "./img/s2/3.jpg",
+                        nameImage: "2 3.jpg No image first source"
+                    },
+                    {
+                        imageSrc: "./img/s2/4.jpg",
+                        thumbnailSrc: "./img/s2/4.jpg",
+                        nameImage: "2 4.jpg"
+                    },
+                    {
+                        imageSrc: "./img/s2/5.jpg",
+                        thumbnailSrc: "./img/s2/5.jpg",
+                        nameImage: "2 5.jpg Image and thumbnail from other source"
+                    },
+                    {
+                        imageSrc: "",
+                        thumbnailSrc: "./img/s2/6.jpg",
+                        nameImage: "2 6.jpg"
+                    },
+                    {
+                        imageSrc: "./img/s2/404.jpg",
+                        thumbnailSrc: "./img/s2/404.jpg",
+                        nameImage: "2 404.jpg"
+                    },
+                ]
+            ]);
+        });
+</script>
+
+</html>

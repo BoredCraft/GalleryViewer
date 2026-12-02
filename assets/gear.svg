@@ -1,0 +1,25 @@
+<svg id="gear" xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 78.37px;
+      }
+
+      .cls-2 {
+        fill: #fff;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <circle class="cls-1" cx="499.797" cy="500.922" r="155.703"/>
+  <path id="Rectangle_1_copy_2" data-name="Rectangle 1 copy 2" class="cls-2" d="M18.026,612.637S9,559.88,9,505.267c0-58.108,9.026-118.289,9.026-118.289H344.1V612.637H18.026Z"/>
+  <path id="Rectangle_1_copy_3" data-name="Rectangle 1 copy 3" class="cls-2" d="M981.589,386.978s9.026,52.758,9.026,107.37c0,58.108-9.026,118.289-9.026,118.289H655.512V386.978H981.589Z"/>
+  <path id="Rectangle_1_copy_4" data-name="Rectangle 1 copy 4" class="cls-2" d="M386.978,18.026S439.736,9,494.348,9c58.108,0,118.289,9.026,118.289,9.026V344.1H386.978V18.026Z"/>
+  <path id="Rectangle_1_copy_4-2" data-name="Rectangle 1 copy 4" class="cls-2" d="M612.637,981.589s-52.757,9.026-107.37,9.026c-58.108,0-118.289-9.026-118.289-9.026V655.512H612.637V981.589Z"/>
+  <path id="Rectangle_1_copy_5" data-name="Rectangle 1 copy 5" class="cls-2" d="M79.354,238.919s30.923-43.687,69.54-82.3c41.089-41.089,90.025-77.261,90.025-77.261L469.49,309.926,309.926,469.49Z"/>
+  <path id="Rectangle_1_copy_5-2" data-name="Rectangle 1 copy 5" class="cls-2" d="M920.261,760.7s-30.923,43.688-69.54,82.3c-41.088,41.088-90.025,77.26-90.025,77.26L530.125,689.69,689.69,530.125Z"/>
+  <path id="Rectangle_1_copy_5-3" data-name="Rectangle 1 copy 5" class="cls-2" d="M760.7,79.354s43.688,30.923,82.3,69.54c41.088,41.089,77.26,90.025,77.26,90.025L689.69,469.49,530.125,309.926Z"/>
+  <path id="Rectangle_1_copy_5-4" data-name="Rectangle 1 copy 5" class="cls-2" d="M238.919,920.261s-43.687-30.923-82.3-69.54C115.526,809.633,79.354,760.7,79.354,760.7L309.926,530.125,469.49,689.69Z"/>
+</svg>

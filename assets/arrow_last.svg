@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="724" viewBox="0 0 1000 724">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-1 {
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="Rectangle_1_copy" data-name="Rectangle 1 copy" class="cls-1" d="M0-2S122.133,144.675,357.588,239C540.69,312.352,903,362,903,362H146.286ZM0,726S122.133,579.325,357.588,485C540.69,411.648,903,362,903,362H146.286Z"/>
+  <rect class="cls-2" x="903" y="-2" width="97" height="726"/>
+</svg>

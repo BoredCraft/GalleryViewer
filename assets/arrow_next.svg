@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="724" viewBox="0 0 1000 724">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="Rectangle_1_copy" data-name="Rectangle 1 copy" class="cls-1" d="M0-2S135.253,144.675,396,239c202.771,73.352,604,123,604,123H162ZM0,726S135.253,579.325,396,485c202.771-73.352,604-123,604-123H162Z"/>
+  <path id="Shape_1_copy" data-name="Shape 1 copy" class="cls-1" d="M0,362.5v0H105L1.579,141M0,362.5v0H105L1.579,584"/>
+</svg>

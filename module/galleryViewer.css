@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+#gallery-viewer-container {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden;
+    container-type: inline-size;
+    container-name: gallery;
+
+    #media-holder {
+        flex: 1;
+        min-height: 0;
+        min-width: 0;
+        overflow: hidden;
+        display: flex;
+
+        #thumbnails-holder {
+            position: relative;
+            flex: 1;
+            background: linear-gradient(to right, rgb(175, 117, 209) 0%, transparent 1% 99%, rgb(0, 0, 0) 100%),
+                linear-gradient(to right, rgb(103, 8, 158), rgb(7, 8, 77));
+            display: none;
+            z-index: 10;
+            flex-direction: column;
+            overflow-y: auto;
+            box-shadow: 0px 0px 25px black;
+
+            /* #info-thumbnails {
+                height: 50px;
+                width: 100%;
+            } */
+
+            #thumbnails-container {
+                margin-top: 2.5%;
+                display: flex;
+                align-content: flex-start;
+                align-items: flex-start;
+                height: 90%;
+                width: 95%;
+                gap: 5px;
+                flex-wrap: wrap;
+                overflow-y: auto;
+                justify-content: center;
+                margin-left: auto;
+                margin-right: auto;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+
+                .thumbnail-image {
+                    height: 150px;
+                    width: auto;
+                    object-fit: contain;
+                    cursor: pointer;
+                    transition: all 0.5s linear;
+                }
+
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+
+            }
+        }
+
+        #image-holder {
+            background: radial-gradient(#000972, #12003b);
+            flex: 1;
+            position: relative;
+
+            #movement-sign-container {
+                position: absolute;
+                width: 100%;
+                top: 40%;
+                align-self: center;
+                justify-content: center;
+                display: none;
+                z-index: 5;
+
+                #sign-text {
+                    display: block;
+                    text-align: center;
+                    color: white;
+                    font-weight: bolder;
+                    font-size: 20px;
+                }
+
+                #movement-sign-image {
+                    height: 100px;
+                    width: 100px;
+                }
+
+                #movement-box {
+                    width: auto;
+                    align-self: center;
+                    display: flex;
+                    gap: 10px;
+                    justify-items: center;
+                    align-items: center;
+                    filter: drop-shadow(0px 0px 5px black);
+                }
+            }
+
+            #gallery-image {
+                position: absolute;
+                display: none;
+                width: auto;
+                height: auto;
+                max-width: none;
+                max-height: none;
+                object-fit: fill;
+                transform-origin: 0 0;
+                pointer-events: none;
+                user-select: none;
+                -webkit-user-drag: none;
+            }
+
+            &.dragging {
+                cursor: grabbing;
+            }
+        }
+    }
+
+
+
+    #option-bar {
+        height: auto;
+        background: linear-gradient(rgb(189, 246, 255) 0%, rgb(0, 195, 255) 5% 95%, rgb(29, 49, 73) 100%);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        z-index: 20;
+        box-shadow: 0px 0px 50px rgba(53, 43, 100, 0.425);
+
+        #navigators {
+            grid-column: 2;
+
+            #counter-container {
+                font-weight: bold;
+            }
+
+            #back-action img {
+                transform: rotate(180deg);
+            }
+
+            #back-final-action img {
+                transform: rotate(180deg);
+            }
+        }
+
+        #left-part {
+            grid-column: 1;
+            justify-self: start;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            width: 100%;
+            text-align: center;
+        }
+
+        #right-part {
+            grid-column: 3;
+            justify-self: end;
+
+            #scale {
+                display: none
+            }
+
+            #thumbnails-toggler {
+                display: none;
+            }
+
+        }
+    }
+
+}
+
+.selected {
+    border: 2px solid rgb(213, 245, 255);
+    box-shadow: 0px 0px 10px rgb(137, 74, 255), inset 0px 0px 10px rgb(137, 74, 255);
+}
+
+.navigation-button-image {
+    background-size: contain;
+    width: 35px;
+}
+
+.navigation-button {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.option-holder {
+    display: flex;
+    align-items: center;
+}
+
+@media (hover : hover) {
+    .navigation-button:hover {
+        transform: scale(1.2);
+        filter: drop-shadow(0px 0px 4px rgb(111, 221, 255));
+    }
+}
+
+@container gallery (width <=700px) {
+    #gallery-viewer-container {
+        #media-holder {
+            flex-direction: column-reverse;
+
+            #image-holder {
+                #movement-sign-container {
+                    top: 20%;
+                }
+            }
+
+            #thumbnails-holder {
+                position: absolute;
+                background: linear-gradient(to bottom, rgb(175, 117, 209) 0%, transparent 1% 99%, rgb(0, 0, 0) 100%),
+                    linear-gradient(to bottom, rgb(103, 8, 158), rgb(7, 8, 77));
+                top: 0;
+                height: 100%;
+            }
+        }
+
+        #option-bar {
+            grid-template-rows: 50px 1fr;
+
+            #left-part {
+                grid-column: 1 / -1;
+                grid-row: 1;
+            }
+
+            #right-part {
+                grid-column: 3;
+                grid-row: 2;
+            }
+
+            #navigators {
+                grid-row: 2;
+            }
+
+        }
+    }
+
+
+
+}
